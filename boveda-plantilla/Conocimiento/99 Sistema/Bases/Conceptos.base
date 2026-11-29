@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.inFolder("30 Conocimiento/Conceptos")
+formulas:
+  referencias: file.backlinks.length
+properties:
+  file.name:
+    displayName: Concepto
+  note.rama:
+    displayName: Rama
+  formula.referencias:
+    displayName: Notas que lo enlazan
+views:
+  - type: table
+    name: Candidatos a píldora
+    filters:
+      and:
+        - formula.referencias >= 3
+    order:
+      - file.name
+      - rama
+      - formula.referencias
+  - type: table
+    name: Conceptos
+    order:
+      - file.name
+      - rama
+      - formula.referencias

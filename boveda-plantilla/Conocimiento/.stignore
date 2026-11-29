@@ -1,0 +1,6 @@
+// Syncthing: lo que no se sincroniza. Este fichero no viaja a los otros dispositivos:
+// pon las mismas líneas en el móvil y en la tablet (pestaña «Ignorar» de la carpeta).
+.git
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash

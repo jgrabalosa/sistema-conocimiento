@@ -1,0 +1,1 @@
+![[Resúmenes ajenos.base]]

@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.inFolder("30 Conocimiento/Autores")
+properties:
+  file.name:
+    displayName: Autor
+views:
+  - type: table
+    name: Autores
+    order:
+      - file.name

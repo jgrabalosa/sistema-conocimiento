@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("40 Referencias/Investigaciones")
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Investigación
+  note.creado:
+    displayName: Guardada
+views:
+  - type: table
+    name: Investigaciones
+    order:
+      - file.name
+      - tags
+      - creado
+    sort:
+      - property: creado
+        direction: DESC

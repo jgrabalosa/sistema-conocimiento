@@ -1,0 +1,11 @@
+filters:
+  and:
+    - file.inFolder("10 Proyectos/Píldoras app")
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Píldoras app
+    order:
+      - file.name
+      - titulo_app
+      - estado

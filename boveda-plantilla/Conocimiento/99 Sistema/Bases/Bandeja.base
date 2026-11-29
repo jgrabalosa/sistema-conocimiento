@@ -1,0 +1,9 @@
+filters:
+  and:
+    - file.inFolder("00 Bandeja")
+views:
+  - type: table
+    name: Bandeja
+    order:
+      - file.name
+      - file.ctime

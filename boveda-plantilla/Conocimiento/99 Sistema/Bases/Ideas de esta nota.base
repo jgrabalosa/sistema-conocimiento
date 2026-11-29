@@ -1,0 +1,14 @@
+filters:
+  and:
+    - file.inFolder("30 Conocimiento/Ideas")
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Ideas
+    order:
+      - file.name
+      - estado
+      - conceptos
+    columnSize:
+      file.name: 465
+      note.estado: 139

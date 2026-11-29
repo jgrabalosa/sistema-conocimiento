@@ -1,0 +1,12 @@
+filters:
+  and:
+    - file.inFolder("30 Conocimiento/Libros")
+    - file.hasLink(this.file)
+views:
+  - type: table
+    name: Libros
+    order:
+      - file.name
+      - rama
+      - estado
+      - procesado

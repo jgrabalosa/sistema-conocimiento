@@ -1,0 +1,145 @@
+views:
+  - type: table
+    name: Conceptos · Mente
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "mente"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Mente
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "mente"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Filosofía
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "filosofia"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Filosofía
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "filosofia"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Productividad
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "productividad"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Productividad
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "productividad"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Finanzas
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "finanzas"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Finanzas
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "finanzas"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Cuerpo y salud
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "cuerpo-salud"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Cuerpo y salud
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "cuerpo-salud"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Historia
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "historia"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Historia
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "historia"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Ciencia
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "ciencia"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Ciencia
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "ciencia"
+    order:
+      - file.name
+      - estado
+      - procesado
+  - type: table
+    name: Conceptos · Otros
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Conceptos")
+        - rama == "otros"
+    order:
+      - file.name
+  - type: table
+    name: Libros · Otros
+    filters:
+      and:
+        - file.inFolder("30 Conocimiento/Libros")
+        - rama == "otros"
+    order:
+      - file.name
+      - estado
+      - procesado

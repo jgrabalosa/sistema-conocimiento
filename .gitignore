@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Lo que el robot escribe fuera de la bóveda
+robot/datos/
+robot/logs/
+
+# Claves: nunca
+.env
+*.key
+
+# Sistema
+.DS_Store
+Thumbs.db

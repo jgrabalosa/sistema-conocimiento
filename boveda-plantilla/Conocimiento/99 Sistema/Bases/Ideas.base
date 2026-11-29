@@ -1,0 +1,103 @@
+filters:
+  and:
+    - file.inFolder("30 Conocimiento/Ideas")
+properties:
+  file.name:
+    displayName: Idea
+  note.rama:
+    displayName: Rama
+  note.conceptos:
+    displayName: Conceptos
+  note.fuente:
+    displayName: Libro
+  note.estado:
+    displayName: Estado
+  note.origen:
+    displayName: Origen
+  note.repaso_proximo:
+    displayName: Próximo repaso
+  note.creado:
+    displayName: Creada
+  note.duda_dictado:
+    displayName: Duda de dictado
+views:
+  - type: table
+    name: Por estado
+    groupBy:
+      property: estado
+      direction: ASC
+    order:
+      - file.name
+      - estado
+      - fuente
+      - rama
+      - creado
+      - repaso_proximo
+    columnSize:
+      file.name: 406
+  - type: table
+    name: Por revisar
+    filters:
+      or:
+        - estado == "nueva"
+        - estado == "borrador"
+    order:
+      - file.name
+      - fuente
+      - conceptos
+      - origen
+      - duda_dictado
+    columnSize:
+      file.name: 406
+      note.fuente: 378
+  - type: table
+    name: Descartadas
+    filters:
+      and:
+        - estado == "descartada"
+    order:
+      - file.name
+      - fuente
+      - conceptos
+      - repaso_proximo
+  - type: table
+    name: Listas
+    filters:
+      and:
+        - estado == "lista"
+    groupBy:
+      property: rama
+      direction: ASC
+    order:
+      - file.name
+      - fuente
+      - conceptos
+  - type: table
+    name: Repaso pendiente
+    filters:
+      and:
+        - estado == "lista"
+        - repaso_proximo <= today()
+    order:
+      - file.name
+      - fuente
+      - repaso_proximo
+  - type: table
+    name: Todas por rama
+    groupBy:
+      property: rama
+      direction: ASC
+    order:
+      - file.name
+      - estado
+      - fuente
+      - conceptos
+  - type: table
+    name: Sin concepto
+    filters:
+      and:
+        - conceptos.isEmpty()
+    order:
+      - file.name
+      - fuente
+      - estado

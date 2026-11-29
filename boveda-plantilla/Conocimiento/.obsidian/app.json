@@ -1,0 +1,16 @@
+{
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": true,
+  "attachmentFolderPath": "99 Sistema/Anexos",
+  "newFileLocation": "folder",
+  "propertiesInDocument": "source",
+  "livePreview": false,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "newFileFolderPath": "00 Bandeja"
+}

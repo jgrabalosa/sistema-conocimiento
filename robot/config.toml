@@ -1,0 +1,103 @@
+# Robot de conocimiento: configuración. Explicación de cada opción: docs/referencia/configuracion.md
+# Aquí NO van claves. Las claves, en variables de entorno de usuario de Windows:
+# ANTHROPIC_API_KEY_CONOCIMIENTO, TELEGRAM_TOKEN_CONOCIMIENTO, TELEGRAM_CHAT_ID
+
+[rutas]
+boveda = "C:/Users/TU_USUARIO/Documents/Conocimiento"
+# Vacío = esta carpeta (robot). Aquí van datos/ y logs/.
+instalacion = ""
+# El directorio de datos de Zotero (donde están zotero.sqlite y storage). Vacío si no usas Zotero.
+zotero = "C:/Users/TU_USUARIO/Zotero"
+
+[topes]
+# Lo que puede gastar el robot en una noche (estimado antes de mandar; lo que no cabe, otra noche).
+noche_usd = 3.0
+# Y en un mes. El muro de verdad es el límite de gasto del espacio de trabajo en la Console.
+mes_usd = 30.0
+# Tu crédito o factura de la API se renueva este día del mes.
+dia_renueva_credito = 10
+
+[modelos]
+# La prueba mínima del modo «acumulando».
+prueba = "claude-haiku-5-5"
+capitulo = "claude-opus-5-5"
+esfuerzo_capitulo = "high"
+# Completar la ficha de un libro nuevo (autor, editorial, páginas, rama).
+ficha = "claude-sonnet-5-5"
+# Preguntas de test del repaso y corrección de las respuestas abiertas.
+repaso = "claude-sonnet-5-5"
+# Modo estudio: tarjetas y resúmenes.
+estudio = "claude-sonnet-5-5"
+resumen = "claude-opus-5-5"
+
+[busqueda]
+# Herramienta de búsqueda web del capítulo y de la ficha (comprobar en la primera petición real).
+herramienta = "web_search_20260318"
+max_usos_capitulo = 3
+max_usos_ficha = 2
+# Tokens de resultados que se suman a la estimación por cada petición con búsqueda.
+tokens_resultados = 15000
+
+[trabajos]
+# Qué hace cada noche. Antes de encender uno, prueba con `noche --simular`.
+# pildoras: apagado; las píldoras se hacen en el chat (docs/guia/09-de-ideas-a-pildoras.md).
+capitulos = true
+estudio = true
+repaso = true
+mantenimiento = true
+pildoras = false
+
+[zotero]
+coleccion_libros = "Libros"
+subcoleccion_tecnicos = "Técnicos"
+coleccion_estudio = "Estudio"
+
+[libros]
+# Días sin subrayados nuevos en un libro para cerrar el capítulo en el que vas.
+dias_cierre = 7
+# Si además has leído hasta este punto del libro, se da por terminado (mapa del libro).
+fraccion_fin = 0.9
+max_ideas = 4
+# Texto del capítulo: por encima de esto, solo las páginas con subrayados y sus vecinas.
+max_caracteres_capitulo = 200000
+
+[repaso]
+hora = "20:44"
+preguntas = 6
+retencion = 0.90
+retencion_examen = 0.95
+
+[aviso]
+hora = "08:00"
+
+[examen]
+# Examen semanal: el tema sale el miércoles con el aviso de la mañana y el
+# examen es el sábado a esta hora. Solo ideas en «lista»; ni técnicos ni estudio.
+dia_anuncio = 2   # 0 = lunes … 2 = miércoles
+hora = "12:00"
+
+[estudio]
+carpeta = "20 Áreas/Estudio"
+
+[precios]
+# Precios oficiales, en $ por millón de tokens, sin lote.
+busqueda_web_usd = 0.01      # 10 $ por cada 1.000 búsquedas
+descuento_lote = 0.5         # la API por lotes cuesta la mitad
+cache_escritura_1h = 2.0     # escribir en la caché de 1 hora: x2 la entrada
+cache_lectura = 0.1          # leer de la caché: x0,1 la entrada (salvo el modelo que diga otra cosa)
+
+[precios.modelos.claude-opus-5-5]
+entrada = 4.0
+salida = 20.0
+cache_lectura = 0.05         # Opus 5.5 y Sonnet 5.5 leen la caché a x0,05
+
+[precios.modelos.claude-sonnet-5-5]
+entrada = 2.0
+salida = 10.0
+cache_lectura = 0.05
+
+[precios.modelos.claude-haiku-5-5]
+entrada = 0.10
+salida = 0.50
+umbral_entrada = 100000      # por encima (contando la caché), todo x5
+multiplicador_umbral = 5.0

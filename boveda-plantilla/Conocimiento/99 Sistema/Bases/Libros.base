@@ -1,0 +1,58 @@
+filters:
+  and:
+    - file.inFolder("30 Conocimiento/Libros")
+properties:
+  file.name:
+    displayName: Libro
+  note.autor:
+    displayName: Autor
+  note.rama:
+    displayName: Rama
+  note.estado:
+    displayName: Estado
+  note.subrayado:
+    displayName: Subrayado
+  note.procesado:
+    displayName: Procesado
+  note.valoracion:
+    displayName: Valoración
+views:
+  - type: table
+    name: Todos
+    order:
+      - file.name
+      - autor
+      - rama
+      - estado
+      - subrayado
+      - procesado
+      - valoracion
+  - type: table
+    name: Para procesar
+    filters:
+      and:
+        - subrayado == true
+        - procesado != "hecho"
+    order:
+      - file.name
+      - autor
+      - procesado
+  - type: table
+    name: Por rama
+    groupBy:
+      property: rama
+      direction: ASC
+    order:
+      - file.name
+      - autor
+      - estado
+      - procesado
+  - type: table
+    name: Leyendo
+    filters:
+      and:
+        - estado == "leyendo"
+    order:
+      - file.name
+      - autor
+      - rama

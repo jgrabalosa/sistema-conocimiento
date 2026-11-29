@@ -1,0 +1,64 @@
+filters:
+  and:
+    - file.inFolder("10 Proyectos/Píldoras app")
+properties:
+  file.name:
+    displayName: Píldora
+  note.titulo_app:
+    displayName: Título en la app
+  note.rama:
+    displayName: Rama
+  note.estado:
+    displayName: Estado
+  note.minutos:
+    displayName: Minutos
+  note.nivel:
+    displayName: Nivel
+views:
+  - type: table
+    name: Por aprobar
+    filters:
+      and:
+        - estado == "borrador"
+    order:
+      - file.name
+      - titulo_app
+      - rama
+      - nivel
+  - type: table
+    name: Aprobadas
+    filters:
+      and:
+        - estado == "aprobada"
+    order:
+      - file.name
+      - titulo_app
+      - rama
+      - nivel
+  - type: table
+    name: Publicadas
+    filters:
+      and:
+        - estado == "publicada"
+    order:
+      - file.name
+      - titulo_app
+  - type: table
+    name: Por rama
+    groupBy:
+      property: note.rama
+      direction: ASC
+    order:
+      - file.name
+      - estado
+      - minutos
+  - type: table
+    name: Por nivel
+    groupBy:
+      property: note.nivel
+      direction: ASC
+    order:
+      - file.name
+      - titulo_app
+      - rama
+      - estado
