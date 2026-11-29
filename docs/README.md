@@ -45,7 +45,9 @@ La documentación está separada en cuatro tipos, según lo que necesites en cad
 
 ## Por qué
 
-- [Principios e investigación](por-que/principios.md)
+- [Principios](por-que/principios.md): las ocho ideas de las que sale todo
+- [El sistema de notas](por-que/sistema-de-notas.md): Zettelkasten, Matuschak, Steph Ango, PARA, Adler, Feynman… y qué cogemos de cada uno
+- [La investigación](por-que/investigacion.md): todos los estudios, con la regla que sale de cada uno
 - [La idea atómica y el hilo](por-que/la-idea-y-el-hilo.md)
 - [El robot por dentro](por-que/el-robot-por-dentro.md)
 - [Las píldoras](por-que/las-pildoras.md)

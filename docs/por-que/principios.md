@@ -1,6 +1,6 @@
 # Principios e investigación
 
-Por qué el sistema es como es. Cada decisión sale de una de estas ideas.
+Por qué el sistema es como es. Cada decisión sale de una de estas ideas. El detalle de cada método de notas está en [el sistema de notas](sistema-de-notas.md), y todos los estudios, en [la investigación](investigacion.md).
 
 ## 1. Subrayar y releer rinden poco; recordar y espaciar, mucho
 

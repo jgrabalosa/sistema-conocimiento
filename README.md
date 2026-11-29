@@ -1,4 +1,4 @@
-# Sistema de conocimiento
+# Sistema de conocimiento - Obsidian - PC y Android
 
 De los libros que lees a ideas que recuerdas, y de ahí a contenido que puedes explicar a otros.
 
@@ -10,19 +10,31 @@ Este repositorio es el sistema completo, listo para copiar: el método, la bóve
 
 ## Cómo funciona
 
-```text
-   TÚ                         EL ROBOT (cada noche)                    TÚ
-   ───                        ─────────────────────                    ───
-   Lees y subrayas  ───────▶  Subrayados limpios                 ───▶  Revisas las ideas
-   · PDF en Zotero            Ideas atómicas (estado «nueva»)          («lista» o «descartada»)
-   · Papel, dictado a Claude  Feedback: qué se te escapó
-                              Conceptos, autores y mapas         ───▶  Telegram:
-                              Preguntas de repaso                      · 8:00  ¿cuál era la idea?
-                                                                       · 20:44 repaso espaciado
-                                                                       · sábado: examen
+```mermaid
+flowchart LR
+  A[Lees y subrayas<br/>PDF o papel] --> B[El robot, cada noche<br/>ideas y feedback]
+  B --> C[Revisas las ideas<br/>lista o descartada]
+  C --> D[Telegram<br/>repaso y examen]
+  C --> E[Píldoras<br/>opcional]
 ```
 
-Con las ideas revisadas, el método de las **píldoras** te ayuda a explicarlas a otros en 2-4 minutos.
+El sistema tiene tres partes: **leer**, **aprender** y **explicar**.
+
+1. **Lees y subrayas** (tú)
+   - **PDF:** subrayas en Zotero, en el PC o en la tablet, con colores (clave, duda, desacuerdo).
+   - **Papel:** al acabar cada capítulo, le dictas a Claude lo que subrayaste y él lo guarda en la bóveda.
+2. **Cada noche, el robot trabaja** (en tu PC)
+   - Detecta los capítulos que has terminado.
+   - Limpia tus subrayados y los pasa a la ficha del libro.
+   - Escribe las **ideas** del capítulo: una nota por idea, con su pregunta y su respuesta.
+   - Te dice qué se te escapó al subrayar, con la página.
+   - Crea los conceptos y autores que faltan y los coloca en su mapa.
+3. **Revisas las ideas** (tú). Cada idea llega como `nueva` y decides: `lista` (es tuya) o `descartada`. Solo las `lista` entran en el repaso.
+4. **Recuerdas, por Telegram**
+   - **8:00:** «¿cuál era la idea de este capítulo?», antes de mirar la ficha.
+   - **20:44:** repaso espaciado de tus ideas.
+   - **Sábados:** un examen sobre un tema.
+5. **Explicas a otros** (opcional). Con las ideas revisadas, haces con Claude píldoras de 2-4 minutos.
 
 ## Qué necesitas
 
@@ -64,6 +76,22 @@ Después: [recetas cortas](docs/como-hacer/), [referencia](docs/referencia/) y [
 | [`scripts/`](scripts/) | Copiar los subrayados de Zotero y la copia diaria a GitHub |
 | [`skills/`](skills/README.md) | Skills para Claude: dictar libros en papel, revisar ideas y hacer píldoras |
 
+## En qué se basa
+
+Nada de esto es invento nuestro. Es la unión de métodos de toma de notas que ya funcionan y de lo que la investigación dice sobre cómo se aprende:
+
+| De dónde | Qué dice | Qué cogemos |
+|---|---|---|
+| **Zettelkasten** (Niklas Luhmann; Sönke Ahrens, *How to Take Smart Notes*) | Los subrayados son material de paso: hay que convertirlos en notas propias y enlazarlas | De subrayados a ideas propias, enlazadas |
+| **Notas *evergreen*** (Andy Matuschak) | Una nota, una sola idea pero entera, con un título que la afirma; organizadas por concepto, no por libro | La idea atómica y los conceptos |
+| **Steph Ango** (CEO de Obsidian) | Propiedades, vistas de Bases, plantillas y enlazar mucho, en Markdown estándar | Cómo está montada la bóveda |
+| **PARA** (Tiago Forte) y **mapas de contenido** (Nick Milo) | Carpetas por grado de acción y notas-mapa que reúnen otras | Las carpetas y un mapa por rama |
+| **Cómo marcar un libro** (Mortimer Adler) | Marcas de margen: clave, duda, desacuerdo, pasos del argumento | Las palabras reservadas y los colores |
+| **Técnica de Feynman** | Si no puedes explicarlo fácil, no lo entiendes | Las preguntas Feynman y las píldoras |
+| **Ciencia del aprendizaje** (Dunlosky; Roediger y Karpicke; FSRS…) | Recordar y repasar espaciado funcionan; subrayar y releer, poco | Preguntas en cada idea, repaso espaciado y examen |
+
+Todo explicado, con sus fuentes: [el sistema de notas](docs/por-que/sistema-de-notas.md) y [la investigación](docs/por-que/investigacion.md).
+
 ## Principios
 
 - **Tú generas, el robot ordena.** Generar enseña más que recibir: aunque el robot escriba, tú siempre pones algo tuyo (la idea del capítulo, las respuestas, las explicaciones).
@@ -71,8 +99,6 @@ Después: [recetas cortas](docs/como-hacer/), [referencia](docs/referencia/) y [
 - **Practicar recordando y repasar espaciado**, las dos técnicas de estudio con más respaldo.
 - **El modelo propone; el código decide.** Las reglas que importan (no borrar nunca, no inventar fuentes, no tocar lo que estás editando) están en el código, no en el prompt.
 - **Tus notas son ficheros de texto en tu PC.** Sin servicios en la nube para la bóveda.
-
-Más en [`docs/por-que/`](docs/por-que/).
 
 ## Licencia
 
